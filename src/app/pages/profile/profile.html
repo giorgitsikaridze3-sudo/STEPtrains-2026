@@ -1,0 +1,89 @@
+<section class="profile-page">
+  <div class="profile-inner">
+    <aside class="profile-card">
+      <div class="avatar">
+        {{ (user()?.firstName || 'U')[0] }}
+      </div>
+
+      <h1>{{ user()?.firstName }} {{ user()?.lastName }}</h1>
+      <p>{{ user()?.email }}</p>
+
+      <a href="/bookings">My bookings</a>
+    </aside>
+
+    <main>
+      <h2>Edit profile</h2>
+
+      <form [formGroup]="editForm" (ngSubmit)="save()">
+        <div class="grid">
+          <label>
+            First name
+            <input formControlName="firstName">
+          </label>
+
+          <label>
+            Last name
+            <input formControlName="lastName">
+          </label>
+
+          <label>
+            Email
+            <input type="email" formControlName="email">
+          </label>
+
+          <label>
+            Phone number
+            <input formControlName="phoneNumber">
+          </label>
+
+          <label>
+            Address
+            <input formControlName="address">
+          </label>
+
+          <label>
+            Picture URL
+            <input formControlName="pictureUrl">
+          </label>
+
+          <label>
+            Date of Birth
+            <input type="date" formControlName="dateOfBirth">
+          </label>
+        </div>
+
+        <button class="primary">Save Changes</button>
+      </form>
+
+      <h2>Change password</h2>
+
+      <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+        <div class="grid">
+          <label>
+            Current password
+            <input type="password" formControlName="currentPassword">
+          </label>
+
+          <label>
+            New password
+            <input type="password" formControlName="newPassword">
+          </label>
+        </div>
+
+        <button class="secondary-btn">Change Password</button>
+      </form>
+
+      <button class="danger" (click)="deleteProfile()">
+        Delete Account
+      </button>
+
+      @if (error()) {
+        <div class="message error">{{ error() }}</div>
+      }
+
+      @if (message()) {
+        <div class="message success">{{ message() }}</div>
+      }
+    </main>
+  </div>
+</section>

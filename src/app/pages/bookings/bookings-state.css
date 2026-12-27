@@ -1,0 +1,60 @@
+.loading-state,
+.empty-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 12px 0 8px;
+  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  color: var(--text-tertiary);
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border-primary);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  margin-bottom: 12px;
+  animation: spin 0.8s linear infinite;
+}
+
+.message {
+  margin-bottom: var(--spacing-md);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.message--error {
+  background: #3a202e;
+  color: #ffb9c0;
+}
+
+.message--success {
+  background: #1c382f;
+  color: #a9e3bf;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .bookings-page {
+    padding: 40px 16px;
+  }
+}

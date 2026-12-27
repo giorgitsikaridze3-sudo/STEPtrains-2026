@@ -1,1 +1,195 @@
 /* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #18233a;
+  background: #ffffff;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 0.25rem 0.75rem rgb(24 35 58 / 25%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] app-root,
+:root[data-theme='dark'] .app-main,
+:root[data-theme='dark'] .home,
+:root[data-theme='dark'] .trains-page,
+:root[data-theme='dark'] .details-page,
+:root[data-theme='dark'] .auth-page,
+:root[data-theme='dark'] .bookings-page,
+:root[data-theme='dark'] .profile-page,
+:root[data-theme='dark'] .booking-page {
+  background: #111527 !important;
+  color: #e8ebf3;
+}
+
+:root[data-theme='dark'] .navbar,
+:root[data-theme='dark'] footer,
+:root[data-theme='dark'] .hero,
+:root[data-theme='dark'] .page-head,
+:root[data-theme='dark'] .auth-page {
+  background: #111527 !important;
+  border-color: #272d42 !important;
+}
+
+:root[data-theme='dark'] .features article,
+:root[data-theme='dark'] .cta,
+:root[data-theme='dark'] .search-box,
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .train-card,
+:root[data-theme='dark'] .hero-card,
+:root[data-theme='dark'] .booking-layout main,
+:root[data-theme='dark'] .booking-summary,
+:root[data-theme='dark'] .auth-card,
+:root[data-theme='dark'] .bookings-inner article,
+:root[data-theme='dark'] .profile-card,
+:root[data-theme='dark'] .profile-inner main,
+:root[data-theme='dark'] .step-card,
+:root[data-theme='dark'] .route-summary,
+:root[data-theme='dark'] .carriage-interior {
+  background: #191f35 !important;
+  color: #e8ebf3 !important;
+  border-color: #2b334b !important;
+}
+
+:root[data-theme='dark'] .page-head,
+:root[data-theme='dark'] .cta {
+  background: linear-gradient(135deg, #171d31, #191f35) !important;
+}
+
+:root[data-theme='dark'] :is(
+  .home h1, .home h2, .home h3,
+  .trains-page h1, .trains-page h2, .trains-page h3,
+  .details-page h1, .details-page h2, .details-page h3,
+  .auth-card h2,
+  .bookings-page h1, .bookings-page h2,
+  .profile-page h1, .profile-page h2,
+  .booking-page h1, .booking-page h2,
+  .train-card, .booking-main, .profile-inner main,
+  .confirmation-details strong
+) {
+  color: #e8ebf3 !important;
+}
+
+:root[data-theme='dark'] :is(
+  .home p, .features p, .cta p,
+  .page-head p, .count, .train-info p, .empty,
+  .details-page p, .schedule small, .coaches small,
+  .auth-heading p, .switch, .bookings-page small,
+  .booking-main h2 span, .profile-card p,
+  .booking-page p, .train-help, .route-summary
+) {
+  color: #a9b2c5 !important;
+}
+
+:root[data-theme='dark'] :is(
+  .search-box, .panel, .booking-summary, .auth-card,
+  .step-card, .profile-inner main
+) input,
+:root[data-theme='dark'] :is(
+  .search-box, .panel
+) select,
+:root[data-theme='dark'] .booking-page input,
+:root[data-theme='dark'] .profile-page input {
+  background: #11182b !important;
+  color: #e8ebf3 !important;
+  border-color: #343d56 !important;
+}
+
+:root[data-theme='dark'] .search-box label,
+:root[data-theme='dark'] .schedule,
+:root[data-theme='dark'] .coaches button,
+:root[data-theme='dark'] .load-more,
+:root[data-theme='dark'] .secondary,
+:root[data-theme='dark'] .cta-secondary,
+:root[data-theme='dark'] .booking-actions button,
+:root[data-theme='dark'] .secondary-button,
+:root[data-theme='dark'] .train-carriage {
+  background-color: #202740 !important;
+  color: #e8ebf3 !important;
+  border-color: #343d56 !important;
+}
+
+:root[data-theme='dark'] .schedule.active,
+:root[data-theme='dark'] .coaches button.active,
+:root[data-theme='dark'] .seat.available {
+  background-color: #28385f !important;
+  color: #e8efff !important;
+  border-color: #5777bd !important;
+}
+
+:root[data-theme='dark'] .seat:not(.available) {
+  background: #292e3d !important;
+  color: #80899b !important;
+  border-color: #3a4152 !important;
+}
+
+:root[data-theme='dark'] .seat.selected,
+:root[data-theme='dark'] .primary-button,
+:root[data-theme='dark'] .search-box button {
+  background: #315cae !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme='dark'] .feature-icon,
+:root[data-theme='dark'] .number,
+:root[data-theme='dark'] .badges span,
+:root[data-theme='dark'] .booking-icon,
+:root[data-theme='dark'] .profile-card a,
+:root[data-theme='dark'] .secondary-btn,
+:root[data-theme='dark'] .signout {
+  background: #242f4a !important;
+  color: #b7c8f1 !important;
+}
+
+:root[data-theme='dark'] .brand,
+:root[data-theme='dark'] .nav-links a,
+:root[data-theme='dark'] .signin,
+:root[data-theme='dark'] footer a {
+  color: #d3d9e8 !important;
+}
+
+:root[data-theme='dark'] .message.error,
+:root[data-theme='dark'] .error {
+  background: #3a202e !important;
+  color: #ffb9c0 !important;
+}
+
+:root[data-theme='dark'] .message.success,
+:root[data-theme='dark'] .success {
+  background: #1c382f !important;
+  color: #a9e3bf !important;
+}

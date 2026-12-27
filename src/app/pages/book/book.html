@@ -1,0 +1,564 @@
+<section class="page book-page">
+  <div class="container">
+    <a class="page__back" routerLink="/trains">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M19 12H5M5 12l7 7M5 12l7-7"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Back to trains
+    </a>
+
+    <div class="book__steps" aria-label="Booking progress">
+      <div
+        class="step-indicator"
+        [class.step-indicator--active]="stepNumber() >= 1"
+        [class.step-indicator--done]="stepNumber() > 1"
+      >
+        <span class="step-indicator__num">1</span>
+        <span class="step-indicator__label">Coach</span>
+      </div>
+
+      <div
+        class="step-indicator__line"
+        [class.step-indicator__line--done]="stepNumber() > 1"
+      ></div>
+
+      <div
+        class="step-indicator"
+        [class.step-indicator--active]="stepNumber() >= 2"
+        [class.step-indicator--done]="stepNumber() > 2"
+      >
+        <span class="step-indicator__num">2</span>
+        <span class="step-indicator__label">Date</span>
+      </div>
+
+      <div
+        class="step-indicator__line"
+        [class.step-indicator__line--done]="stepNumber() > 2"
+      ></div>
+
+      <div
+        class="step-indicator"
+        [class.step-indicator--active]="stepNumber() >= 3"
+        [class.step-indicator--done]="stepNumber() > 3"
+      >
+        <span class="step-indicator__num">3</span>
+        <span class="step-indicator__label">Seats</span>
+      </div>
+
+      <div
+        class="step-indicator__line"
+        [class.step-indicator__line--done]="stepNumber() > 3"
+      ></div>
+
+      <div
+        class="step-indicator"
+        [class.step-indicator--active]="stepNumber() >= 4"
+      >
+        <span class="step-indicator__num">4</span>
+        <span class="step-indicator__label">Confirm</span>
+      </div>
+    </div>
+
+    @if (schedule(); as schedule) {
+      <div class="book__summary-bar">
+        <div class="book__summary-route">
+          {{ schedule.origin }} → {{ schedule.destination }}
+        </div>
+        <div class="book__summary-time">
+          {{ formatTime(schedule.departureTime) }}
+        </div>
+      </div>
+    }
+
+    <div class="book__body">
+      @if (step() === 'coach') {
+        <div class="book__section">
+          <h2 class="book__section-title">Select a Coach</h2>
+          <p class="book__section-desc">
+            Choose the class of coach you'd like to travel in.
+          </p>
+
+          @if (loading()) {
+            <div class="loading-state">
+              <span class="spinner"></span>
+              Loading coaches...
+            </div>
+          } @else if (!train() || !train()?.coaches?.length) {
+            <div class="empty-state">
+              <h3>No coaches available</h3>
+            </div>
+          } @else {
+            <div
+              #carousel
+              class="train-composition"
+              (mousedown)="onCarouselMouseDown($event)"
+              (wheel)="onCarouselWheel($event)"
+            >
+              <div #carouselTrack class="train-composition__track">
+                <div class="train-composition__end">
+                  <img
+                    src="https://trains.stepacademy.ge/1.webp"
+                    width="880"
+                    height="248"
+                    alt=""
+                    draggable="false"
+                    aria-hidden="true"
+                  >
+                </div>
+
+                @for (coach of train()?.coaches || []; track coach.id) {
+                  <button
+                    type="button"
+                    class="train-carriage"
+                    (click)="selectCoach(coach)"
+                    [attr.aria-label]="
+                      'Select Coach ' + coach.number
+                      + ', ' + coach.class
+                      + ' class, $' + coach.price
+                    "
+                  >
+                    <img
+                      src="https://trains.stepacademy.ge/2.webp"
+                      width="1008"
+                      height="222"
+                      alt=""
+                      draggable="false"
+                      aria-hidden="true"
+                    >
+
+                    <span class="train-carriage__overlay">
+                      <span class="train-carriage__num">
+                        Coach {{ coach.number }}
+                      </span>
+                      <span
+                        class="badge"
+                        [class.badge--gold]="coachBadgeClass(coach.class) === 'badge--gold'"
+                        [class.badge--info]="coachBadgeClass(coach.class) === 'badge--info'"
+                        [class.badge--success]="coachBadgeClass(coach.class) === 'badge--success'"
+                      >
+                        {{ coach.class }}
+                      </span>
+                      <span class="train-carriage__seats">
+                        {{ coach.seatCount }} seats
+                      </span>
+                      <span class="train-carriage__price">
+                        ${{ coach.price }}
+                      </span>
+                    </span>
+                  </button>
+                }
+
+                <div class="train-composition__end">
+                  <img
+                    src="https://trains.stepacademy.ge/3.webp"
+                    width="880"
+                    height="248"
+                    alt=""
+                    draggable="false"
+                    aria-hidden="true"
+                  >
+                </div>
+              </div>
+
+              <div
+                class="train-composition__fade train-composition__fade--left"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="train-composition__fade train-composition__fade--right"
+                aria-hidden="true"
+              ></div>
+            </div>
+          }
+        </div>
+      }
+
+      @if (step() === 'date') {
+        <div class="book__section book__section--narrow">
+          <button
+            type="button"
+            class="page__back"
+            (click)="backTo('coach')"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 12H5M5 12l7 7M5 12l7-7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Back to coaches
+          </button>
+
+          <h2 class="book__section-title">Choose Travel Date</h2>
+          <p class="book__section-desc">
+            Coach {{ selectedCoach()?.number }} —
+            {{ selectedCoach()?.class }} class
+          </p>
+
+          <form
+            class="form"
+            [formGroup]="dateForm"
+            (ngSubmit)="onDateNext()"
+          >
+            <div class="book__field">
+              <label class="field-label" for="travelDate">Travel Date</label>
+              <input
+                id="travelDate"
+                class="field-input field-input--lg"
+                type="date"
+                formControlName="travelDate"
+                [min]="today"
+              >
+
+              @if (
+                dateForm.controls.travelDate.invalid
+                && dateForm.controls.travelDate.touched
+              ) {
+                <span class="book__error">
+                  Please select a valid travel date.
+                </span>
+              }
+            </div>
+
+            <button
+              class="btn btn--primary btn--lg btn--block review"
+              type="submit"
+            >
+              Continue to Seats
+            </button>
+          </form>
+        </div>
+      }
+
+      @if (step() === 'seat') {
+        <div class="book__section">
+          <button
+            type="button"
+            class="page__back"
+            (click)="backTo('date')"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 12H5M5 12l7 7M5 12l7-7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            Back to date
+          </button>
+
+          <h2 class="book__section-title">Select Seats</h2>
+          <p class="book__section-desc">
+            Coach {{ selectedCoach()?.number }} —
+            {{ selectedCoach()?.class }} class •
+            {{ dateForm.value.travelDate }}
+          </p>
+
+          @if (seatsLoading()) {
+            <div class="loading-state">
+              <span class="spinner"></span>
+              Loading seats...
+            </div>
+          } @else if (seats().length === 0) {
+            <div class="empty-state">
+              <h3>No seats found</h3>
+            </div>
+          } @else {
+            <div
+              class="carriage-interior"
+              role="region"
+              [attr.aria-label]="
+                'Coach ' + selectedCoach()?.number + ' seat map'
+              "
+            >
+              <div class="carriage-interior__header">
+                <span class="carriage-interior__label">Coach</span>
+                <span class="carriage-interior__class">
+                  {{ selectedCoach()?.class }}
+                </span>
+              </div>
+
+              <div class="carriage-interior__seating">
+                @for (row of seatRows(); track $index) {
+                  <div class="seat-row">
+                    @if (row[0]; as seat) {
+                      <button
+                        type="button"
+                        class="seat-cube"
+                        [class.seat-cube--selected]="selectedSeatIds().has(seat.id)"
+                        [class.seat-cube--booked]="unavailableIds().has(seat.id)"
+                        [disabled]="unavailableIds().has(seat.id)"
+                        (click)="toggleSeat(seat)"
+                        [attr.aria-label]="
+                          'Seat ' + seat.number
+                          + (unavailableIds().has(seat.id)
+                            ? ' (booked)'
+                            : selectedSeatIds().has(seat.id)
+                              ? ' (selected)'
+                              : '')
+                        "
+                        [attr.aria-pressed]="selectedSeatIds().has(seat.id)"
+                      >
+                        <span class="seat-cube__back"></span>
+                        <span class="seat-cube__num">{{ seat.number }}</span>
+                      </button>
+                    } @else {
+                      <div class="seat-cube seat-cube--ghost"></div>
+                    }
+
+                    @if (row[1]; as seat) {
+                      <button
+                        type="button"
+                        class="seat-cube"
+                        [class.seat-cube--selected]="selectedSeatIds().has(seat.id)"
+                        [class.seat-cube--booked]="unavailableIds().has(seat.id)"
+                        [disabled]="unavailableIds().has(seat.id)"
+                        (click)="toggleSeat(seat)"
+                        [attr.aria-label]="
+                          'Seat ' + seat.number
+                          + (unavailableIds().has(seat.id)
+                            ? ' (booked)'
+                            : selectedSeatIds().has(seat.id)
+                              ? ' (selected)'
+                              : '')
+                        "
+                        [attr.aria-pressed]="selectedSeatIds().has(seat.id)"
+                      >
+                        <span class="seat-cube__back"></span>
+                        <span class="seat-cube__num">{{ seat.number }}</span>
+                      </button>
+                    } @else {
+                      <div class="seat-cube seat-cube--ghost"></div>
+                    }
+
+                    <div class="seat-row__aisle" role="separator"></div>
+
+                    @if (row[2]; as seat) {
+                      <button
+                        type="button"
+                        class="seat-cube"
+                        [class.seat-cube--selected]="selectedSeatIds().has(seat.id)"
+                        [class.seat-cube--booked]="unavailableIds().has(seat.id)"
+                        [disabled]="unavailableIds().has(seat.id)"
+                        (click)="toggleSeat(seat)"
+                        [attr.aria-label]="
+                          'Seat ' + seat.number
+                          + (unavailableIds().has(seat.id)
+                            ? ' (booked)'
+                            : selectedSeatIds().has(seat.id)
+                              ? ' (selected)'
+                              : '')
+                        "
+                        [attr.aria-pressed]="selectedSeatIds().has(seat.id)"
+                      >
+                        <span class="seat-cube__back"></span>
+                        <span class="seat-cube__num">{{ seat.number }}</span>
+                      </button>
+                    } @else {
+                      <div class="seat-cube seat-cube--ghost"></div>
+                    }
+
+                    @if (row[3]; as seat) {
+                      <button
+                        type="button"
+                        class="seat-cube"
+                        [class.seat-cube--selected]="selectedSeatIds().has(seat.id)"
+                        [class.seat-cube--booked]="unavailableIds().has(seat.id)"
+                        [disabled]="unavailableIds().has(seat.id)"
+                        (click)="toggleSeat(seat)"
+                        [attr.aria-label]="
+                          'Seat ' + seat.number
+                          + (unavailableIds().has(seat.id)
+                            ? ' (booked)'
+                            : selectedSeatIds().has(seat.id)
+                              ? ' (selected)'
+                              : '')
+                        "
+                        [attr.aria-pressed]="selectedSeatIds().has(seat.id)"
+                      >
+                        <span class="seat-cube__back"></span>
+                        <span class="seat-cube__num">{{ seat.number }}</span>
+                      </button>
+                    } @else {
+                      <div class="seat-cube seat-cube--ghost"></div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="carriage-interior__footer">
+                <div class="seat-legend">
+                  <span class="seat-legend__item">
+                    <span class="seat-cube seat-cube--demo">
+                      <span class="seat-cube__back"></span>
+                    </span>
+                    Available
+                  </span>
+                  <span class="seat-legend__item">
+                    <span
+                      class="seat-cube seat-cube--demo seat-cube--selected"
+                    >
+                      <span class="seat-cube__back"></span>
+                    </span>
+                    Selected
+                  </span>
+                  <span class="seat-legend__item">
+                    <span
+                      class="seat-cube seat-cube--demo seat-cube--booked"
+                    >
+                      <span class="seat-cube__back"></span>
+                    </span>
+                    Booked
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="book__seat-actions">
+              <span class="book__seat-count">
+                @if (selectedSeats().length > 0) {
+                  {{ selectedSeats().length }}
+                  seat{{ selectedSeats().length > 1 ? 's' : '' }} selected
+                } @else {
+                  Select at least one seat
+                }
+              </span>
+
+              <button
+                type="button"
+                class="btn btn--primary btn--lg"
+                [disabled]="selectedSeats().length === 0"
+                (click)="proceedToConfirm()"
+              >
+                Review Booking
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      @if (step() === 'confirm') {
+        <div class="book__section book__section--narrow">
+          <h2 class="book__section-title">Confirm Your Booking</h2>
+
+          <div class="booking-summary">
+            @if (schedule(); as schedule) {
+              <div class="info-row">
+                <span class="info-row__label">Route</span>
+                <span class="info-row__value">
+                  {{ schedule.origin }} → {{ schedule.destination }}
+                </span>
+              </div>
+
+              <div class="info-row">
+                <span class="info-row__label">Departure</span>
+                <span class="info-row__value">
+                  {{ formatTime(schedule.departureTime) }}
+                </span>
+              </div>
+            }
+
+            <div class="info-row">
+              <span class="info-row__label">Coach</span>
+              <span class="info-row__value">
+                {{ selectedCoach()?.number }} —
+                {{ selectedCoach()?.class }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Seats</span>
+              <span class="info-row__value">
+                @for (seat of selectedSeats(); track seat.id) {
+                  {{ seat.number }}
+                  @if (!$last) {
+                    ,
+                  }
+                }
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Travel Date</span>
+              <span class="info-row__value">
+                {{ dateForm.value.travelDate }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Price per seat</span>
+              <span class="info-row__value">
+                ${{ selectedCoach()?.price }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Total price</span>
+              <span class="info-row__value">
+                ${{ (selectedCoach()?.price || 0) * selectedSeats().length }}
+              </span>
+            </div>
+          </div>
+
+          <div class="book__confirm-actions">
+            <button
+              type="button"
+              class="btn btn--ghost btn--lg"
+              (click)="backTo('seat')"
+            >
+              Go Back
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--primary btn--lg"
+              [disabled]="bookingLoading()"
+              (click)="confirm()"
+            >
+              @if (bookingLoading()) {
+                <span class="spinner spinner--button"></span>
+              } @else {
+                Confirm Booking
+              }
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (error()) {
+        <div class="message message--error">{{ error() }}</div>
+      }
+
+      @if (success()) {
+        <div class="message message--success">{{ success() }}</div>
+      }
+    </div>
+  </div>
+</section>

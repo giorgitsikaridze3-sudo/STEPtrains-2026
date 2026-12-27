@@ -1,0 +1,14 @@
+footer {
+  height: 72px;
+  background: #ffffff;
+  border-top: 1px solid #edf0f3;
+  display: grid;
+  place-items: center;
+}
+
+footer a {
+  color: #6f7786;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+}

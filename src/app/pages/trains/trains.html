@@ -1,0 +1,245 @@
+<section class="page trains-page">
+  <div class="container">
+    <div class="page__header">
+      <span class="page__tag">Explore</span>
+      <h1 class="page__title">Train Routes</h1>
+      <p class="page__desc">
+        Find trains by name, or filter by origin and destination.
+      </p>
+    </div>
+
+    <div class="trains__layout">
+      <aside class="trains__filter">
+        <form
+          class="filter-card"
+          [formGroup]="searchForm"
+          (ngSubmit)="search()"
+        >
+          <h3 class="filter-card__title">Search</h3>
+
+          <div class="filter-card__group">
+            <label class="field-label" for="train-search">
+              Train number
+            </label>
+            <input
+              id="train-search"
+              class="field-input"
+              type="text"
+              formControlName="query"
+              placeholder="e.g. Express, 42..."
+              (keyup.enter)="search()"
+            >
+          </div>
+
+          <button class="btn btn--primary btn--md btn--block" type="submit">
+            Search
+          </button>
+        </form>
+
+        <form
+          class="filter-card"
+          [formGroup]="filterForm"
+          (ngSubmit)="load(1)"
+        >
+          <h3 class="filter-card__title">Filter by Route</h3>
+
+          <div class="filter-card__group">
+            <label class="field-label" for="origin">From</label>
+            <select
+              id="origin"
+              class="field-input"
+              formControlName="origin"
+              (change)="originChanged()"
+            >
+              <option value="">Any origin</option>
+
+              @for (station of stations(); track station.id) {
+                <option [value]="station.name">{{ station.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="filter-card__group">
+            <label class="field-label" for="destination">To</label>
+            <select
+              id="destination"
+              class="field-input"
+              formControlName="destination"
+              [disabled]="destinationStations().length === 0"
+            >
+              <option value="">Any destination</option>
+
+              @for (station of destinationStations(); track station.id) {
+                <option [value]="station.name">{{ station.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="filter-card__actions">
+            <button class="btn btn--primary btn--md btn--block" type="submit">
+              Apply Filter
+            </button>
+            <button
+              class="btn btn--ghost btn--md btn--block"
+              type="button"
+              (click)="clear()"
+            >
+              Clear
+            </button>
+          </div>
+        </form>
+      </aside>
+
+      <main class="trains__content">
+        @if (loading()) {
+          <div class="loading-state">
+            <span class="spinner"></span>
+            Loading trains...
+          </div>
+        } @else if (error()) {
+          <div class="empty-state">
+            <h3>Unable to load trains</h3>
+            <p>{{ error() }}</p>
+          </div>
+        } @else if (trains().length === 0) {
+          <div class="empty-state">
+            <h3>No trains found</h3>
+            <p>Try adjusting your search or filters.</p>
+          </div>
+        } @else {
+          <div class="trains__meta">
+            <span class="trains__count">
+              {{ totalCount() }} trains found
+            </span>
+          </div>
+
+          <div class="trains__grid">
+            @for (train of trains(); track trackById($index, train)) {
+              <a
+                class="train-card"
+                [routerLink]="['/trains', train.id]"
+              >
+                <div class="train-card__img">
+                  @if (train.thumbnail) {
+                    <img
+                      [src]="train.thumbnail"
+                      [alt]="train.name"
+                      loading="lazy"
+                    >
+                  } @else {
+                    <div class="train-card__img-placeholder">
+                      <svg
+                        width="48"
+                        height="48"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4 15V9a8 8 0 0116 0v6"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                        />
+                        <rect
+                          x="3"
+                          y="15"
+                          width="18"
+                          height="4"
+                          rx="2"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                        />
+                      </svg>
+                    </div>
+                  }
+                </div>
+
+                <div class="train-card__body">
+                  <div class="train-card__header">
+                    <span class="train-card__number">#{{ train.number }}</span>
+                    <span class="badge badge--gold">
+                      {{ train.coachesCount }} coaches
+                    </span>
+                  </div>
+
+                  <h3 class="train-card__name">{{ train.name }}</h3>
+
+                  <div class="train-card__stats">
+                    <span class="train-card__stat">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                        />
+                        <circle
+                          cx="9"
+                          cy="7"
+                          r="4"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                        />
+                      </svg>
+                      {{ train.totalSeats }} seats
+                    </span>
+                  </div>
+                </div>
+
+                <div class="train-card__arrow" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <path
+                      d="M9 18l6-6-6-6"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </a>
+            }
+          </div>
+
+          @if (totalPages() > 1) {
+            <div class="pagination">
+              <button
+                class="btn btn--outline btn--md"
+                type="button"
+                [disabled]="currentPage() <= 1"
+                (click)="goToPage(currentPage() - 1)"
+              >
+                Prev
+              </button>
+
+              <span class="pagination__info">
+                {{ currentPage() }} / {{ totalPages() }}
+              </span>
+
+              <button
+                class="btn btn--outline btn--md"
+                type="button"
+                [disabled]="currentPage() >= totalPages()"
+                (click)="goToPage(currentPage() + 1)"
+              >
+                Next
+              </button>
+            </div>
+          }
+        }
+      </main>
+    </div>
+  </div>
+</section>

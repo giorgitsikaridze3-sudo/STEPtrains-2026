@@ -1,0 +1,145 @@
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.booking-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  padding: var(--spacing-lg);
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border-secondary) !important;
+  border-radius: var(--radius-xl);
+  transition: var(--transition-fast);
+}
+
+.booking-card:hover {
+  border-color: rgba(201, 168, 76, 0.15);
+}
+
+.booking-card__main {
+  flex: 1;
+  min-width: 200px;
+}
+
+.booking-card__route {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-muted);
+}
+
+.booking-card__city {
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.booking-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.booking-card__train {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.booking-card__sep {
+  color: var(--text-muted);
+}
+
+.booking-card__time,
+.booking-card__date {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.booking-card__details {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.booking-card__seat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.booking-card__seat-num,
+.booking-card__coach {
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.booking-card__coach {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.badge--gold {
+  background: rgba(201, 168, 76, 0.16);
+  color: var(--primary);
+}
+
+.booking-card__price {
+  color: var(--primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.booking-card__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.pagination__info {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 760px) {
+  .booking-card {
+    align-items: flex-start;
+  }
+
+  .booking-card__details {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .booking-card__actions {
+    width: 100%;
+  }
+
+  .booking-card__actions .btn {
+    flex: 1;
+  }
+}

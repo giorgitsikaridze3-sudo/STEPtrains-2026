@@ -1,0 +1,39 @@
+.train-composition{position:relative;overflow:hidden;padding:var(--spacing-xs) 0
+  var(--spacing-lg);cursor:grab;user-select:none}
+.train-composition__track{display:flex;align-items:flex-end;gap:0;
+  will-change:transform}
+.train-composition__end{flex-shrink:0}
+.train-composition__end img{height:82px;width:auto;display:block;object-fit:contain}
+.train-composition__fade{position:absolute;top:0;bottom:var(--spacing-lg);
+  width:96px;pointer-events:none;z-index:2}
+.train-composition__fade--left{left:0;
+  background:linear-gradient(to right,var(--bg-primary) 20%,transparent)}
+.train-composition__fade--right{right:0;
+  background:linear-gradient(to left,var(--bg-primary) 20%,transparent)}
+.train-carriage{position:relative;flex-shrink:0;border:0;background:none;
+  padding:0;font:inherit;cursor:pointer}
+.train-carriage img{height:82px;width:auto;display:block;object-fit:contain;
+  transition:var(--transition-base);filter:brightness(.8) saturate(.75)}
+.train-carriage__overlay{position:absolute;bottom:18px;left:50%;
+  transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;
+  gap:3px;text-align:center;background:#0a0e1ae0;padding:5px 9px;
+  border:1px solid var(--border-secondary);border-radius:var(--radius-sm);
+  min-width:70px;white-space:nowrap;backdrop-filter:blur(4px);
+  pointer-events:none;transition:var(--transition-base)}
+.train-carriage__num{color:var(--text-primary);font-size:var(--font-size-xs);
+  font-weight:var(--font-weight-bold);letter-spacing:.4px;text-transform:uppercase}
+.train-carriage__seats{color:var(--text-tertiary);font-size:10px}
+.train-carriage__price{color:var(--primary);font-size:var(--font-size-xs);
+  font-weight:var(--font-weight-bold)}
+.train-carriage:hover img,.train-carriage:focus-visible img{
+  filter:brightness(1.05) saturate(1.05);transform:scale(1.04)}
+.train-carriage:hover .train-carriage__overlay,
+.train-carriage:focus-visible .train-carriage__overlay{
+  border-color:var(--primary);box-shadow:0 0 14px #c9a84c40}
+.train-carriage:focus-visible{outline:2px solid var(--primary);
+  outline-offset:3px;border-radius:var(--radius-xs)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;
+  padding:3px 9px;font-size:var(--font-size-xs);font-weight:var(--font-weight-semibold)}
+.badge--gold{background:#c9a84c29;color:var(--primary)}
+.badge--info{background:#5b8dee29;color:#5b8dee}
+.badge--success{background:#4caf8229;color:var(--success-color)}

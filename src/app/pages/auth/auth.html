@@ -1,0 +1,269 @@
+<section class="auth-page">
+  <aside class="auth-aside">
+    <div class="auth-brand">STEP TRAINS</div>
+
+    <h1>
+      {{ mode() === 'register'
+        ? 'Your trusted platform for booking train tickets.'
+        : 'Book train tickets and manage your trips with your account.' }}
+    </h1>
+
+    @if (mode() === 'register') {
+      <div class="auth-benefits">
+        <div>
+          <b>✓</b>
+          <span>
+            <strong>Easy Booking</strong>
+            <small>Book your train tickets in just a few clicks</small>
+          </span>
+        </div>
+
+        <div>
+          <b>✓</b>
+          <span>
+            <strong>Instant Confirmation</strong>
+            <small>Get your tickets confirmed right away</small>
+          </span>
+        </div>
+
+        <div>
+          <b>✓</b>
+          <span>
+            <strong>Secure Payments</strong>
+            <small>Your payment information is always protected</small>
+          </span>
+        </div>
+      </div>
+    } @else {
+      <div class="stats">
+        <span><b>500+</b>Routes</span>
+        <span><b>50+</b>Stations</span>
+        <span><b>24/7</b>Support</span>
+      </div>
+    }
+  </aside>
+
+  <div class="auth-card-wrap">
+    <div class="auth-card">
+      @if (mode() === 'login') {
+        <div class="auth-heading">
+          <h2>Welcome Back</h2>
+          <p>Sign in to book your next trip</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+          <label>
+            Email address
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Email address"
+            >
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              formControlName="password"
+              placeholder="Password"
+            >
+          </label>
+
+          <div class="form-row">
+            <label class="check">
+              <input type="checkbox" formControlName="remember">
+              Remember me
+            </label>
+
+            <a routerLink="/auth/forgot-password">Forgot password?</a>
+          </div>
+
+          <button class="primary" [disabled]="loading()">
+            {{ loading() ? 'Signing in...' : 'Sign In' }}
+          </button>
+
+          <div class="divider"><span>or</span></div>
+
+          <p class="switch">
+            Don't have an account?
+            <a routerLink="/auth/register">Create one now</a>
+          </p>
+        </form>
+      }
+
+      @if (mode() === 'register') {
+        <div class="auth-heading">
+          <h2>Create your account</h2>
+          <p>Join thousands of travelers today</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="submitRegister()">
+          <div class="two">
+            <label>
+              First name
+              <input formControlName="firstName" placeholder="First name">
+            </label>
+
+            <label>
+              Last name
+              <input formControlName="lastName" placeholder="Last name">
+            </label>
+          </div>
+
+          <label>
+            Email address
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Email address"
+            >
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              formControlName="password"
+              placeholder="Password (min. 6 characters)"
+            >
+          </label>
+
+          @if (registerForm.controls.password.touched
+            && registerForm.controls.password.hasError('required')) {
+            <div class="field-error">Password is required</div>
+          }
+
+          @if (registerForm.controls.password.touched
+            && registerForm.controls.password.hasError('minlength')) {
+            <div class="field-error">Password must contain at least 6 characters</div>
+          }
+
+          <label>
+            Confirm Password
+            <input
+              type="password"
+              formControlName="confirmPassword"
+              placeholder="Confirm password"
+            >
+          </label>
+
+          @if (registerForm.controls.confirmPassword.touched
+            && registerForm.controls.confirmPassword.hasError('required')) {
+            <div class="field-error">Confirm Password is required</div>
+          }
+
+          @if (registerForm.hasError('passwordMismatch')
+            && registerForm.controls.confirmPassword.touched) {
+            <div class="field-error">Password and Confirm Password must match</div>
+          }
+
+          @if (registerForm.controls.firstName.touched
+            && registerForm.controls.firstName.invalid) {
+            <div class="field-error">First name is required</div>
+          }
+
+          @if (registerForm.controls.lastName.touched
+            && registerForm.controls.lastName.invalid) {
+            <div class="field-error">Last name is required</div>
+          }
+
+          @if (registerForm.controls.email.touched
+            && registerForm.controls.email.invalid) {
+            <div class="field-error">Email is required</div>
+          }
+
+          <button class="primary" [disabled]="loading()">
+            {{ loading() ? 'Creating account...' : 'Create Account' }}
+          </button>
+
+          <p class="switch">
+            Already have an account?
+            <a routerLink="/auth/login">Sign in</a>
+          </p>
+        </form>
+      }
+
+      @if (mode() === 'verify-email') {
+        <div class="auth-heading">
+          <h2>Verify your email</h2>
+          <p>Enter the code sent to your email</p>
+        </div>
+
+        <form [formGroup]="verifyForm" (ngSubmit)="submitVerify()">
+          <label>
+            Email
+            <input type="email" formControlName="email" readonly>
+          </label>
+
+          <label>
+            Verification code
+            <input formControlName="code" placeholder="Code">
+          </label>
+
+          <button class="primary" [disabled]="loading()">
+            Verify Email
+          </button>
+
+          <button
+            type="button"
+            class="secondary"
+            [disabled]="resendLoading()"
+            (click)="resend()"
+          >
+            {{ resendLoading() ? 'Sending...' : 'Resend code' }}
+          </button>
+        </form>
+      }
+
+      @if (mode() === 'forgot-password') {
+        <div class="auth-heading">
+          <h2>Forgot password</h2>
+          <p>We will send reset instructions</p>
+        </div>
+
+        <form [formGroup]="forgotForm" (ngSubmit)="submitForgot()">
+          <label>
+            Email address
+            <input type="email" formControlName="email">
+          </label>
+
+          <button class="primary">Send instructions</button>
+
+          <p class="switch">
+            <a routerLink="/auth/login">Back to sign in</a>
+          </p>
+        </form>
+      }
+
+      @if (mode() === 'reset-password') {
+        <div class="auth-heading">
+          <h2>Reset password</h2>
+          <p>Enter your reset token and a new password</p>
+        </div>
+
+        <form [formGroup]="resetForm" (ngSubmit)="submitReset()">
+          <label>
+            Reset token
+            <input formControlName="token">
+          </label>
+
+          <label>
+            New password
+            <input type="password" formControlName="password">
+          </label>
+
+          <button class="primary">Reset Password</button>
+        </form>
+      }
+
+      @if (error()) {
+        <div class="message error">{{ error() }}</div>
+      }
+
+      @if (success()) {
+        <div class="message success">{{ success() }}</div>
+      }
+    </div>
+  </div>
+</section>

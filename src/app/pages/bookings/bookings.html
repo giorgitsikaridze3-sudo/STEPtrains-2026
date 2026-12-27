@@ -1,0 +1,426 @@
+<section class="bookings-page">
+  <div class="bookings-inner">
+    <div class="section-header">
+      <h1 class="section-title">My Bookings</h1>
+      <p class="section-desc">
+        View and manage all your train reservations.
+      </p>
+    </div>
+
+    <div class="bookings-filter">
+      <div class="bookings-filter__field">
+        <label class="field-label" for="fromDate">From Date</label>
+        <input
+          id="fromDate"
+          class="field-input field-input--sm"
+          type="date"
+          [value]="fromDate()"
+          (input)="onFromDate($event)"
+        >
+      </div>
+
+      <div class="bookings-filter__field">
+        <label class="field-label" for="toDate">To Date</label>
+        <input
+          id="toDate"
+          class="field-input field-input--sm"
+          type="date"
+          [value]="toDate()"
+          (input)="onToDate($event)"
+        >
+      </div>
+
+      <div class="bookings-filter__actions">
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          (click)="onFilter()"
+        >
+          Filter
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          (click)="onClear()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="message message--error">{{ error() }}</div>
+    }
+
+    @if (success()) {
+      <div class="message message--success">{{ success() }}</div>
+    }
+
+    @if (selectedBooking(); as booking) {
+      <article class="booking-detail">
+        <div class="booking-detail__top">
+          <div>
+            <span class="booking-detail__eyebrow">Booking reference</span>
+            <h2>#{{ booking.id }}</h2>
+          </div>
+
+          <button
+            type="button"
+            class="booking-detail__close"
+            aria-label="Close booking details"
+            (click)="closeDetails()"
+          >
+            ×
+          </button>
+        </div>
+
+        @if (detailsLoading()) {
+          <div class="loading-state">
+            <span class="spinner"></span>
+            Loading booking...
+          </div>
+        } @else {
+          @if (booking.trainThumbnail) {
+            <div class="booking-detail__thumbnail">
+              <img
+                [src]="booking.trainThumbnail"
+                [alt]="booking.trainName || 'Train'"
+              >
+            </div>
+          }
+
+          <div class="booking-detail__header">
+            <div class="booking-detail__route">
+              <span class="booking-detail__city">
+                {{ booking.origin || booking.schedule?.origin || 'Not provided' }}
+              </span>
+
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <span class="booking-detail__city">
+                {{
+                  booking.destination
+                  || booking.schedule?.destination
+                  || 'Not provided'
+                }}
+              </span>
+            </div>
+
+            <span class="booking-detail__price">
+              ${{ ticketPrice(booking) }}
+            </span>
+          </div>
+
+          <div class="booking-detail__body">
+            <div class="info-row">
+              <span class="info-row__label">Train</span>
+              <span class="info-row__value">
+                {{ booking.trainName || booking.schedule?.trainName || 'Not provided' }}
+                @if (booking.trainNumber || booking.schedule?.trainNumber) {
+                  #{{ booking.trainNumber || booking.schedule?.trainNumber }}
+                }
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Departure Time</span>
+              <span class="info-row__value">
+                {{ formatTime(booking.departureTime || booking.schedule?.departureTime) }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Coach</span>
+              <span class="info-row__value">
+                {{ coachNumber(booking) }}
+                @if (booking.coachClass) {
+                  — {{ booking.coachClass }}
+                }
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Ticket Price</span>
+              <span class="info-row__value">${{ ticketPrice(booking) }}</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Seat</span>
+              <span class="info-row__value">{{ seatNumber(booking) }}</span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Travel Date</span>
+              <span class="info-row__value">
+                {{ formatLongDate(booking.travelDate) }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Booked On</span>
+              <span class="info-row__value">
+                {{ formatLongDate(booking.createdAt) }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Passenger</span>
+              <span class="info-row__value">
+                {{ passengerName() }} · {{ passengerEmail() }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span class="info-row__label">Status</span>
+              <span class="info-row__value">
+                {{ bookingStatus(booking) }}
+              </span>
+            </div>
+          </div>
+
+          @if (editingDate()) {
+            <form
+              class="booking-detail__edit"
+              [formGroup]="dateForm"
+              (ngSubmit)="saveDate()"
+            >
+              <h3 class="booking-detail__edit-title">
+                Change Travel Date
+              </h3>
+
+              <label class="field-label" for="newDate">
+                New Travel Date
+              </label>
+              <input
+                id="newDate"
+                class="field-input"
+                type="date"
+                formControlName="travelDate"
+                [min]="today"
+              >
+
+              <div class="booking-detail__edit-actions">
+                <button
+                  type="submit"
+                  class="btn btn--primary btn--md"
+                  [disabled]="dateForm.invalid || updating()"
+                >
+                  {{ updating() ? 'Saving...' : 'Save' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--md"
+                  (click)="cancelEdit()"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          }
+
+          <div class="booking-detail__actions">
+            @if (!editingDate()) {
+              <button
+                type="button"
+                class="btn btn--outline btn--md"
+                (click)="startEdit()"
+              >
+                Change Date
+              </button>
+            }
+
+            <button
+              type="button"
+              class="btn btn--danger btn--md"
+              [disabled]="deletingId() === booking.id"
+              (click)="cancel(booking)"
+            >
+              {{ deletingId() === booking.id ? 'Deleting...' : 'Delete Booking' }}
+            </button>
+          </div>
+        }
+      </article>
+    }
+
+    @if (loading()) {
+      <div class="loading-state">
+        <span class="spinner"></span>
+        Loading bookings...
+      </div>
+    } @else if (bookings().length === 0) {
+      <div class="empty-state">
+        <svg
+          width="48"
+          height="48"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="18"
+            rx="2"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M16 2v4M8 2v4M3 10h18"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <h3>No bookings yet</h3>
+        <p>When you book a train, your reservations will appear here.</p>
+        <a class="btn btn--primary btn--md" href="/trains">
+          Browse Trains
+        </a>
+      </div>
+    } @else {
+      <div class="bookings-list">
+        @for (booking of bookings(); track trackById($index, booking)) {
+          <article class="booking-card">
+            <div class="booking-card__main">
+              <div class="booking-card__route">
+                <span class="booking-card__city">
+                  {{
+                    booking.origin
+                    || booking.schedule?.origin
+                    || 'Not provided'
+                  }}
+                </span>
+
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+
+                <span class="booking-card__city">
+                  {{
+                    booking.destination
+                    || booking.schedule?.destination
+                    || 'Not provided'
+                  }}
+                </span>
+              </div>
+
+              <div class="booking-card__meta">
+                <span class="booking-card__train">
+                  {{
+                    booking.trainName
+                    || booking.schedule?.trainName
+                    || 'Train'
+                  }}
+                  @if (booking.trainNumber || booking.schedule?.trainNumber) {
+                    #{{ booking.trainNumber || booking.schedule?.trainNumber }}
+                  }
+                </span>
+                <span class="booking-card__sep">·</span>
+                <span class="booking-card__time">
+                  {{ formatTime(booking.departureTime || booking.schedule?.departureTime) }}
+                </span>
+                <span class="booking-card__sep">·</span>
+                <span class="booking-card__date">
+                  {{ formatDate(booking.travelDate) }}
+                </span>
+              </div>
+            </div>
+
+            <div class="booking-card__details">
+              <div class="booking-card__seat">
+                <span class="badge badge--gold">
+                  {{ booking.coachClass || 'Coach' }}
+                </span>
+                <span class="booking-card__seat-num">
+                  Seat {{ seatNumber(booking) }}
+                </span>
+              </div>
+
+              <span class="booking-card__coach">
+                Coach {{ coachNumber(booking) }}
+              </span>
+            </div>
+
+            <span class="booking-card__price">
+              ${{ ticketPrice(booking) }}
+            </span>
+
+            <div class="booking-card__actions">
+              <button
+                type="button"
+                class="btn btn--outline btn--sm"
+                (click)="openDetails(booking)"
+              >
+                Details
+              </button>
+
+              <button
+                type="button"
+                class="btn btn--danger btn--sm"
+                [disabled]="deletingId() === booking.id"
+                (click)="cancel(booking)"
+              >
+                {{ deletingId() === booking.id ? 'Deleting...' : 'Delete' }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button
+            type="button"
+            class="btn btn--outline btn--sm"
+            [disabled]="currentPage() <= 1"
+            (click)="goToPage(currentPage() - 1)"
+          >
+            Prev
+          </button>
+
+          <span class="pagination__info">
+            {{ currentPage() }} / {{ totalPages() }}
+          </span>
+
+          <button
+            type="button"
+            class="btn btn--outline btn--sm"
+            [disabled]="currentPage() >= totalPages()"
+            (click)="goToPage(currentPage() + 1)"
+          >
+            Next
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

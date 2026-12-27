@@ -1,0 +1,147 @@
+.profile-page {
+  background: #f7f9fc;
+  min-height: calc(100vh - 146px);
+  padding: 36px 24px;
+}
+
+.profile-inner {
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+}
+
+.profile-card,
+main {
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+}
+
+.profile-card {
+  padding: 28px;
+  text-align: center;
+  height: max-content;
+}
+
+.avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #315cae;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  margin: auto;
+}
+
+.profile-card h1 {
+  font-size: 20px;
+  margin: 14px 0 5px;
+}
+
+.profile-card p {
+  color: #7d8796;
+  font-size: 13px;
+}
+
+.profile-card a {
+  display: block;
+  margin-top: 20px;
+  background: #edf3fb;
+  color: #315cae;
+  text-decoration: none;
+  border-radius: 7px;
+  padding: 11px;
+  font-weight: 800;
+}
+
+main {
+  padding: 24px;
+}
+
+main h2 {
+  font-size: 19px;
+  margin: 0 0 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #697487;
+  margin-bottom: 12px;
+}
+
+input {
+  height: 43px;
+  border: 1px solid #dfe5ed;
+  border-radius: 6px;
+  padding: 0 11px;
+}
+
+.primary,
+.secondary-btn {
+  height: 43px;
+  border: 0;
+  border-radius: 6px;
+  background: #315cae;
+  color: #ffffff;
+  padding: 0 16px;
+  font-weight: 800;
+  margin-bottom: 26px;
+}
+
+.secondary-btn {
+  background: #eef3fb;
+  color: #315cae;
+}
+
+.danger {
+  height: 40px;
+  border: 1px solid #e7a9ad;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #b23d43;
+  font-weight: 800;
+}
+
+.message {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.error {
+  background: #fff1f1;
+  color: #a82d33;
+}
+
+.success {
+  background: #edf8f1;
+  color: #247347;
+}
+
+@media (max-width: 760px) {
+  .profile-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-page {
+    padding: 24px 16px;
+  }
+}

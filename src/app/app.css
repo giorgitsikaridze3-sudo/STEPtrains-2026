@@ -1,0 +1,31 @@
+:host {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.app-main {
+  flex: 1;
+  min-height: calc(100vh - 146px);
+  background: #ffffff;
+}
+
+.movement-status {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  background: #1c382f;
+  color: #a9e3bf;
+  font-size: 0.875rem;
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 20%);
+  pointer-events: none;
+}
+
+.movement-status--error {
+  background: #3a202e;
+  color: #ffb9c0;
+}

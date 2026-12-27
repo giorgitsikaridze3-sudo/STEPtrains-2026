@@ -1,0 +1,43 @@
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">➤</span>
+      <span>
+        <strong>STEP</strong>
+        <b>TRAINS</b>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+
+      <a routerLink="/trains" routerLinkActive="active">
+        Trains
+      </a>
+    </nav>
+
+    @if (auth.isAuthenticated()) {
+      <div class="nav-actions">
+        <a class="profile-link" routerLink="/profile">Profile</a>
+
+        <button class="signout" (click)="auth.logout()">
+          Logout
+        </button>
+      </div>
+    } @else {
+      <div class="nav-actions">
+        <a class="signin" routerLink="/auth/login">Sign In</a>
+
+        <a class="getstarted" routerLink="/auth/register">
+          Get Started
+        </a>
+      </div>
+    }
+  </div>
+</header>

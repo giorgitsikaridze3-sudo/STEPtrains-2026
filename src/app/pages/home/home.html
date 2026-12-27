@@ -1,0 +1,93 @@
+<section class="home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="home-toolbar">
+        <div class="eyebrow">STEP TRAINS</div>
+        <button
+          type="button"
+          class="theme-toggle"
+          (click)="toggleTheme()"
+          [attr.aria-pressed]="darkMode"
+        >
+          <span aria-hidden="true">{{ darkMode ? '☀' : '☾' }}</span>
+          {{ darkMode ? 'Light mode' : 'Dark mode' }}
+        </button>
+      </div>
+
+      <h1>
+        Travel Smarter,
+        <br>
+        Journey Farther
+      </h1>
+
+      <p>Search thousands of train routes and book your seats in seconds.</p>
+
+      <form class="search-box" [formGroup]="form" (ngSubmit)="search()">
+        <label>
+          <span>From</span>
+          <select formControlName="from">
+            <option value="">Origin city or station</option>
+
+            @for (station of stations(); track station.id) {
+              <option [value]="station.name">{{ station.name }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="swap">⇄</div>
+
+        <label>
+          <span>To</span>
+          <select formControlName="to">
+            <option value="">Destination city or station</option>
+
+            @for (station of stations(); track station.id) {
+              <option [value]="station.name">{{ station.name }}</option>
+            }
+          </select>
+        </label>
+
+        <button>
+          <span>⌕</span>
+          Search
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="features">
+    <article>
+      <div class="feature-icon">▣</div>
+      <h3>Multiple Classes</h3>
+      <p>Choose from First, Business, or Second class coaches on every train.</p>
+    </article>
+
+    <article>
+      <div class="feature-icon">▦</div>
+      <h3>Flexible Dates</h3>
+      <p>Pick any future travel date when booking — change it anytime before departure.</p>
+    </article>
+
+    <article>
+      <div class="feature-icon">▰</div>
+      <h3>Choose Your Seat</h3>
+      <p>Pick the exact seat you want from a live map of available seats.</p>
+    </article>
+
+    <article>
+      <div class="feature-icon">✓</div>
+      <h3>Instant Confirmation</h3>
+      <p>Your booking is confirmed immediately. View and manage all trips in your profile.</p>
+    </article>
+  </div>
+
+  <div class="cta">
+    <h2>Ready to book your journey?</h2>
+    <p>Browse all available trains and schedules, then choose your seat.</p>
+
+    <div>
+      <a class="cta-primary" routerLink="/trains">Browse Trains</a>
+      <a class="cta-secondary" routerLink="/auth/register">Create Account</a>
+    </div>
+  </div>
+</section>

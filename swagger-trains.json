@@ -1,0 +1,1365 @@
+﻿{
+    "openapi":  "3.0.1",
+    "info":  {
+                 "title":  "STEP_TRAINS",
+                 "version":  "1.0"
+             },
+    "paths":  {
+                  "/api/auth/register":  {
+                                             "post":  {
+                                                          "tags":  [
+                                                                       "Auth"
+                                                                   ],
+                                                          "requestBody":  {
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/RegisterRequest"
+                                                                                                                                  }
+                                                                                                                   },
+                                                                                              "text/json":  {
+                                                                                                                "schema":  {
+                                                                                                                               "$ref":  "#/components/schemas/RegisterRequest"
+                                                                                                                           }
+                                                                                                            },
+                                                                                              "application/*+json":  {
+                                                                                                                         "schema":  {
+                                                                                                                                        "$ref":  "#/components/schemas/RegisterRequest"
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                          }
+                                                                          },
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "OK"
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/api/auth/login":  {
+                                          "post":  {
+                                                       "tags":  [
+                                                                    "Auth"
+                                                                ],
+                                                       "requestBody":  {
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/LoginRequest"
+                                                                                                                               }
+                                                                                                                },
+                                                                                           "text/json":  {
+                                                                                                             "schema":  {
+                                                                                                                            "$ref":  "#/components/schemas/LoginRequest"
+                                                                                                                        }
+                                                                                                         },
+                                                                                           "application/*+json":  {
+                                                                                                                      "schema":  {
+                                                                                                                                     "$ref":  "#/components/schemas/LoginRequest"
+                                                                                                                                 }
+                                                                                                                  }
+                                                                                       }
+                                                                       },
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  "OK"
+                                                                                 }
+                                                                     }
+                                                   }
+                                      },
+                  "/api/auth/forget-password/{email}":  {
+                                                            "post":  {
+                                                                         "tags":  [
+                                                                                      "Auth"
+                                                                                  ],
+                                                                         "parameters":  [
+                                                                                            {
+                                                                                                "name":  "email",
+                                                                                                "in":  "path",
+                                                                                                "required":  true,
+                                                                                                "schema":  {
+                                                                                                               "type":  "string"
+                                                                                                           }
+                                                                                            }
+                                                                                        ],
+                                                                         "responses":  {
+                                                                                           "200":  {
+                                                                                                       "description":  "OK"
+                                                                                                   }
+                                                                                       }
+                                                                     }
+                                                        },
+                  "/api/auth/resend-email-verification/{email}":  {
+                                                                      "post":  {
+                                                                                   "tags":  [
+                                                                                                "Auth"
+                                                                                            ],
+                                                                                   "parameters":  [
+                                                                                                      {
+                                                                                                          "name":  "email",
+                                                                                                          "in":  "path",
+                                                                                                          "required":  true,
+                                                                                                          "schema":  {
+                                                                                                                         "type":  "string"
+                                                                                                                     }
+                                                                                                      }
+                                                                                                  ],
+                                                                                   "responses":  {
+                                                                                                     "200":  {
+                                                                                                                 "description":  "OK"
+                                                                                                             }
+                                                                                                 }
+                                                                               }
+                                                                  },
+                  "/api/auth/verify-email":  {
+                                                 "put":  {
+                                                             "tags":  [
+                                                                          "Auth"
+                                                                      ],
+                                                             "requestBody":  {
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/VerifyEmailRequest"
+                                                                                                                                     }
+                                                                                                                      },
+                                                                                                 "text/json":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/VerifyEmailRequest"
+                                                                                                                              }
+                                                                                                               },
+                                                                                                 "application/*+json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/VerifyEmailRequest"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                             }
+                                                                             },
+                                                             "responses":  {
+                                                                               "200":  {
+                                                                                           "description":  "OK"
+                                                                                       }
+                                                                           }
+                                                         }
+                                             },
+                  "/api/auth/reset-password":  {
+                                                   "put":  {
+                                                               "tags":  [
+                                                                            "Auth"
+                                                                        ],
+                                                               "requestBody":  {
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/ResetPasswordRequest"
+                                                                                                                                       }
+                                                                                                                        },
+                                                                                                   "text/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/ResetPasswordRequest"
+                                                                                                                                }
+                                                                                                                 },
+                                                                                                   "application/*+json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "$ref":  "#/components/schemas/ResetPasswordRequest"
+                                                                                                                                         }
+                                                                                                                          }
+                                                                                               }
+                                                                               },
+                                                               "responses":  {
+                                                                                 "200":  {
+                                                                                             "description":  "OK"
+                                                                                         }
+                                                                             }
+                                                           }
+                                               },
+                  "/api/bookings":  {
+                                        "get":  {
+                                                    "tags":  [
+                                                                 "Bookings"
+                                                             ],
+                                                    "parameters":  [
+                                                                       {
+                                                                           "name":  "Take",
+                                                                           "in":  "query",
+                                                                           "schema":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int32"
+                                                                                      }
+                                                                       },
+                                                                       {
+                                                                           "name":  "Page",
+                                                                           "in":  "query",
+                                                                           "schema":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int32"
+                                                                                      }
+                                                                       }
+                                                                   ],
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "OK"
+                                                                              }
+                                                                  }
+                                                },
+                                        "post":  {
+                                                     "tags":  [
+                                                                  "Bookings"
+                                                              ],
+                                                     "requestBody":  {
+                                                                         "content":  {
+                                                                                         "application/json":  {
+                                                                                                                  "schema":  {
+                                                                                                                                 "$ref":  "#/components/schemas/CreateBookingRequest"
+                                                                                                                             }
+                                                                                                              },
+                                                                                         "text/json":  {
+                                                                                                           "schema":  {
+                                                                                                                          "$ref":  "#/components/schemas/CreateBookingRequest"
+                                                                                                                      }
+                                                                                                       },
+                                                                                         "application/*+json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/CreateBookingRequest"
+                                                                                                                               }
+                                                                                                                }
+                                                                                     }
+                                                                     },
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  "OK"
+                                                                               }
+                                                                   }
+                                                 }
+                                    },
+                  "/api/bookings/{id}":  {
+                                             "get":  {
+                                                         "tags":  [
+                                                                      "Bookings"
+                                                                  ],
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "id",
+                                                                                "in":  "path",
+                                                                                "required":  true,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "OK"
+                                                                                   }
+                                                                       }
+                                                     },
+                                             "put":  {
+                                                         "tags":  [
+                                                                      "Bookings"
+                                                                  ],
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "id",
+                                                                                "in":  "path",
+                                                                                "required":  true,
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "requestBody":  {
+                                                                             "content":  {
+                                                                                             "application/json":  {
+                                                                                                                      "schema":  {
+                                                                                                                                     "$ref":  "#/components/schemas/UpdateBookingRequest"
+                                                                                                                                 }
+                                                                                                                  },
+                                                                                             "text/json":  {
+                                                                                                               "schema":  {
+                                                                                                                              "$ref":  "#/components/schemas/UpdateBookingRequest"
+                                                                                                                          }
+                                                                                                           },
+                                                                                             "application/*+json":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "$ref":  "#/components/schemas/UpdateBookingRequest"
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                         }
+                                                                         },
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "OK"
+                                                                                   }
+                                                                       }
+                                                     },
+                                             "delete":  {
+                                                            "tags":  [
+                                                                         "Bookings"
+                                                                     ],
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "id",
+                                                                                   "in":  "path",
+                                                                                   "required":  true,
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               }
+                                                                           ],
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  "OK"
+                                                                                      }
+                                                                          }
+                                                        }
+                                         },
+                  "/api/bookings/filter":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "Bookings"
+                                                                    ],
+                                                           "parameters":  [
+                                                                              {
+                                                                                  "name":  "from",
+                                                                                  "in":  "query",
+                                                                                  "schema":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "date-time"
+                                                                                             }
+                                                                              },
+                                                                              {
+                                                                                  "name":  "to",
+                                                                                  "in":  "query",
+                                                                                  "schema":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "date-time"
+                                                                                             }
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Take",
+                                                                                  "in":  "query",
+                                                                                  "schema":  {
+                                                                                                 "type":  "integer",
+                                                                                                 "format":  "int32"
+                                                                                             }
+                                                                              },
+                                                                              {
+                                                                                  "name":  "Page",
+                                                                                  "in":  "query",
+                                                                                  "schema":  {
+                                                                                                 "type":  "integer",
+                                                                                                 "format":  "int32"
+                                                                                             }
+                                                                              }
+                                                                          ],
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "OK"
+                                                                                     }
+                                                                         }
+                                                       }
+                                           },
+                  "/api/coaches/train/{trainId}":  {
+                                                       "get":  {
+                                                                   "tags":  [
+                                                                                "Coaches"
+                                                                            ],
+                                                                   "parameters":  [
+                                                                                      {
+                                                                                          "name":  "trainId",
+                                                                                          "in":  "path",
+                                                                                          "required":  true,
+                                                                                          "schema":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "format":  "int32"
+                                                                                                     }
+                                                                                      },
+                                                                                      {
+                                                                                          "name":  "Take",
+                                                                                          "in":  "query",
+                                                                                          "schema":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "format":  "int32"
+                                                                                                     }
+                                                                                      },
+                                                                                      {
+                                                                                          "name":  "Page",
+                                                                                          "in":  "query",
+                                                                                          "schema":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "format":  "int32"
+                                                                                                     }
+                                                                                      }
+                                                                                  ],
+                                                                   "responses":  {
+                                                                                     "200":  {
+                                                                                                 "description":  "OK"
+                                                                                             }
+                                                                                 }
+                                                               }
+                                                   },
+                  "/api/coaches/filter":  {
+                                              "get":  {
+                                                          "tags":  [
+                                                                       "Coaches"
+                                                                   ],
+                                                          "parameters":  [
+                                                                             {
+                                                                                 "name":  "trainId",
+                                                                                 "in":  "query",
+                                                                                 "schema":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32"
+                                                                                            }
+                                                                             },
+                                                                             {
+                                                                                 "name":  "class",
+                                                                                 "in":  "query",
+                                                                                 "schema":  {
+                                                                                                "$ref":  "#/components/schemas/CoachClass"
+                                                                                            }
+                                                                             },
+                                                                             {
+                                                                                 "name":  "Take",
+                                                                                 "in":  "query",
+                                                                                 "schema":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32"
+                                                                                            }
+                                                                             },
+                                                                             {
+                                                                                 "name":  "Page",
+                                                                                 "in":  "query",
+                                                                                 "schema":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32"
+                                                                                            }
+                                                                             }
+                                                                         ],
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "OK"
+                                                                                    }
+                                                                        }
+                                                      }
+                                          },
+                  "/api/schedules":  {
+                                         "get":  {
+                                                     "tags":  [
+                                                                  "Schedules"
+                                                              ],
+                                                     "parameters":  [
+                                                                        {
+                                                                            "name":  "trainId",
+                                                                            "in":  "query",
+                                                                            "schema":  {
+                                                                                           "type":  "integer",
+                                                                                           "format":  "int32"
+                                                                                       }
+                                                                        },
+                                                                        {
+                                                                            "name":  "Take",
+                                                                            "in":  "query",
+                                                                            "schema":  {
+                                                                                           "type":  "integer",
+                                                                                           "format":  "int32"
+                                                                                       }
+                                                                        },
+                                                                        {
+                                                                            "name":  "Page",
+                                                                            "in":  "query",
+                                                                            "schema":  {
+                                                                                           "type":  "integer",
+                                                                                           "format":  "int32"
+                                                                                       }
+                                                                        }
+                                                                    ],
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  "OK"
+                                                                               }
+                                                                   }
+                                                 }
+                                     },
+                  "/api/schedules/{id}":  {
+                                              "get":  {
+                                                          "tags":  [
+                                                                       "Schedules"
+                                                                   ],
+                                                          "parameters":  [
+                                                                             {
+                                                                                 "name":  "id",
+                                                                                 "in":  "path",
+                                                                                 "required":  true,
+                                                                                 "schema":  {
+                                                                                                "type":  "integer",
+                                                                                                "format":  "int32"
+                                                                                            }
+                                                                             }
+                                                                         ],
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "OK"
+                                                                                    }
+                                                                        }
+                                                      }
+                                          },
+                  "/api/schedules/search":  {
+                                                "get":  {
+                                                            "tags":  [
+                                                                         "Schedules"
+                                                                     ],
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "query",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "string"
+                                                                                              }
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Take",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Page",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               }
+                                                                           ],
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  "OK"
+                                                                                      }
+                                                                          }
+                                                        }
+                                            },
+                  "/api/schedules/filter":  {
+                                                "get":  {
+                                                            "tags":  [
+                                                                         "Schedules"
+                                                                     ],
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "originStationId",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               },
+                                                                               {
+                                                                                   "name":  "destinationStationId",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Take",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               },
+                                                                               {
+                                                                                   "name":  "Page",
+                                                                                   "in":  "query",
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                               }
+                                                                           ],
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  "OK"
+                                                                                      }
+                                                                          }
+                                                        }
+                                            },
+                  "/api/seats/coach/{coachId}":  {
+                                                     "get":  {
+                                                                 "tags":  [
+                                                                              "Seats"
+                                                                          ],
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "coachId",
+                                                                                        "in":  "path",
+                                                                                        "required":  true,
+                                                                                        "schema":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int32"
+                                                                                                   }
+                                                                                    }
+                                                                                ],
+                                                                 "responses":  {
+                                                                                   "200":  {
+                                                                                               "description":  "OK",
+                                                                                               "content":  {
+                                                                                                               "text/plain":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "type":  "array",
+                                                                                                                                                 "items":  {
+                                                                                                                                                               "$ref":  "#/components/schemas/SeatResponse"
+                                                                                                                                                           }
+                                                                                                                                             }
+                                                                                                                              },
+                                                                                                               "application/json":  {
+                                                                                                                                        "schema":  {
+                                                                                                                                                       "type":  "array",
+                                                                                                                                                       "items":  {
+                                                                                                                                                                     "$ref":  "#/components/schemas/SeatResponse"
+                                                                                                                                                                 }
+                                                                                                                                                   }
+                                                                                                                                    },
+                                                                                                               "text/json":  {
+                                                                                                                                 "schema":  {
+                                                                                                                                                "type":  "array",
+                                                                                                                                                "items":  {
+                                                                                                                                                              "$ref":  "#/components/schemas/SeatResponse"
+                                                                                                                                                          }
+                                                                                                                                            }
+                                                                                                                             }
+                                                                                                           }
+                                                                                           }
+                                                                               }
+                                                             }
+                                                 },
+                  "/api/seats/availability":  {
+                                                  "get":  {
+                                                              "tags":  [
+                                                                           "Seats"
+                                                                       ],
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "scheduleId",
+                                                                                     "in":  "query",
+                                                                                     "schema":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int32"
+                                                                                                }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "coachId",
+                                                                                     "in":  "query",
+                                                                                     "schema":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int32"
+                                                                                                }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "travelDate",
+                                                                                     "in":  "query",
+                                                                                     "schema":  {
+                                                                                                    "type":  "string",
+                                                                                                    "format":  "date-time"
+                                                                                                }
+                                                                                 }
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "OK",
+                                                                                            "content":  {
+                                                                                                            "text/plain":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "type":  "array",
+                                                                                                                                              "items":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/SeatAvailabilityResponse"
+                                                                                                                                                        }
+                                                                                                                                          }
+                                                                                                                           },
+                                                                                                            "application/json":  {
+                                                                                                                                     "schema":  {
+                                                                                                                                                    "type":  "array",
+                                                                                                                                                    "items":  {
+                                                                                                                                                                  "$ref":  "#/components/schemas/SeatAvailabilityResponse"
+                                                                                                                                                              }
+                                                                                                                                                }
+                                                                                                                                 },
+                                                                                                            "text/json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "type":  "array",
+                                                                                                                                             "items":  {
+                                                                                                                                                           "$ref":  "#/components/schemas/SeatAvailabilityResponse"
+                                                                                                                                                       }
+                                                                                                                                         }
+                                                                                                                          }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          }
+                                              },
+                  "/api/stations":  {
+                                        "get":  {
+                                                    "tags":  [
+                                                                 "Stations"
+                                                             ],
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "OK",
+                                                                                  "content":  {
+                                                                                                  "text/plain":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "type":  "array",
+                                                                                                                                    "items":  {
+                                                                                                                                                  "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                              }
+                                                                                                                                }
+                                                                                                                 },
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "type":  "array",
+                                                                                                                                          "items":  {
+                                                                                                                                                        "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                    }
+                                                                                                                                      }
+                                                                                                                       },
+                                                                                                  "text/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "type":  "array",
+                                                                                                                                   "items":  {
+                                                                                                                                                 "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                             }
+                                                                                                                               }
+                                                                                                                }
+                                                                                              }
+                                                                              }
+                                                                  }
+                                                }
+                                    },
+                  "/api/stations/from/{fromId}":  {
+                                                      "get":  {
+                                                                  "tags":  [
+                                                                               "Stations"
+                                                                           ],
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "fromId",
+                                                                                         "in":  "path",
+                                                                                         "required":  true,
+                                                                                         "schema":  {
+                                                                                                        "type":  "integer",
+                                                                                                        "format":  "int32"
+                                                                                                    }
+                                                                                     }
+                                                                                 ],
+                                                                  "responses":  {
+                                                                                    "200":  {
+                                                                                                "description":  "OK",
+                                                                                                "content":  {
+                                                                                                                "text/plain":  {
+                                                                                                                                   "schema":  {
+                                                                                                                                                  "type":  "array",
+                                                                                                                                                  "items":  {
+                                                                                                                                                                "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                            }
+                                                                                                                                              }
+                                                                                                                               },
+                                                                                                                "application/json":  {
+                                                                                                                                         "schema":  {
+                                                                                                                                                        "type":  "array",
+                                                                                                                                                        "items":  {
+                                                                                                                                                                      "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                                  }
+                                                                                                                                                    }
+                                                                                                                                     },
+                                                                                                                "text/json":  {
+                                                                                                                                  "schema":  {
+                                                                                                                                                 "type":  "array",
+                                                                                                                                                 "items":  {
+                                                                                                                                                               "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                           }
+                                                                                                                                             }
+                                                                                                                              }
+                                                                                                            }
+                                                                                            }
+                                                                                }
+                                                              }
+                                                  },
+                  "/api/stations/to/{toId}":  {
+                                                  "get":  {
+                                                              "tags":  [
+                                                                           "Stations"
+                                                                       ],
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "toId",
+                                                                                     "in":  "path",
+                                                                                     "required":  true,
+                                                                                     "schema":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int32"
+                                                                                                }
+                                                                                 }
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "OK",
+                                                                                            "content":  {
+                                                                                                            "text/plain":  {
+                                                                                                                               "schema":  {
+                                                                                                                                              "type":  "array",
+                                                                                                                                              "items":  {
+                                                                                                                                                            "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                        }
+                                                                                                                                          }
+                                                                                                                           },
+                                                                                                            "application/json":  {
+                                                                                                                                     "schema":  {
+                                                                                                                                                    "type":  "array",
+                                                                                                                                                    "items":  {
+                                                                                                                                                                  "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                              }
+                                                                                                                                                }
+                                                                                                                                 },
+                                                                                                            "text/json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "type":  "array",
+                                                                                                                                             "items":  {
+                                                                                                                                                           "$ref":  "#/components/schemas/StationResponse"
+                                                                                                                                                       }
+                                                                                                                                         }
+                                                                                                                          }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          }
+                                              },
+                  "/api/trains":  {
+                                      "get":  {
+                                                  "tags":  [
+                                                               "Trains"
+                                                           ],
+                                                  "parameters":  [
+                                                                     {
+                                                                         "name":  "Take",
+                                                                         "in":  "query",
+                                                                         "schema":  {
+                                                                                        "type":  "integer",
+                                                                                        "format":  "int32"
+                                                                                    }
+                                                                     },
+                                                                     {
+                                                                         "name":  "Page",
+                                                                         "in":  "query",
+                                                                         "schema":  {
+                                                                                        "type":  "integer",
+                                                                                        "format":  "int32"
+                                                                                    }
+                                                                     }
+                                                                 ],
+                                                  "responses":  {
+                                                                    "200":  {
+                                                                                "description":  "OK"
+                                                                            }
+                                                                }
+                                              }
+                                  },
+                  "/api/trains/{id}":  {
+                                           "get":  {
+                                                       "tags":  [
+                                                                    "Trains"
+                                                                ],
+                                                       "parameters":  [
+                                                                          {
+                                                                              "name":  "id",
+                                                                              "in":  "path",
+                                                                              "required":  true,
+                                                                              "schema":  {
+                                                                                             "type":  "integer",
+                                                                                             "format":  "int32"
+                                                                                         }
+                                                                          }
+                                                                      ],
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  "OK"
+                                                                                 }
+                                                                     }
+                                                   }
+                                       },
+                  "/api/trains/search":  {
+                                             "get":  {
+                                                         "tags":  [
+                                                                      "Trains"
+                                                                  ],
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "query",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "string"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "Take",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "Page",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "OK"
+                                                                                   }
+                                                                       }
+                                                     }
+                                         },
+                  "/api/trains/filter":  {
+                                             "get":  {
+                                                         "tags":  [
+                                                                      "Trains"
+                                                                  ],
+                                                         "parameters":  [
+                                                                            {
+                                                                                "name":  "origin",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "string"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "destination",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "string"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "Take",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                            },
+                                                                            {
+                                                                                "name":  "Page",
+                                                                                "in":  "query",
+                                                                                "schema":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                            }
+                                                                        ],
+                                                         "responses":  {
+                                                                           "200":  {
+                                                                                       "description":  "OK"
+                                                                                   }
+                                                                       }
+                                                     }
+                                         },
+                  "/api/users/me":  {
+                                        "get":  {
+                                                    "tags":  [
+                                                                 "Users"
+                                                             ],
+                                                    "responses":  {
+                                                                      "200":  {
+                                                                                  "description":  "OK",
+                                                                                  "content":  {
+                                                                                                  "text/plain":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/UserResponse"
+                                                                                                                                }
+                                                                                                                 },
+                                                                                                  "application/json":  {
+                                                                                                                           "schema":  {
+                                                                                                                                          "$ref":  "#/components/schemas/UserResponse"
+                                                                                                                                      }
+                                                                                                                       },
+                                                                                                  "text/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/UserResponse"
+                                                                                                                               }
+                                                                                                                }
+                                                                                              }
+                                                                              }
+                                                                  }
+                                                }
+                                    },
+                  "/api/users":  {
+                                     "put":  {
+                                                 "tags":  [
+                                                              "Users"
+                                                          ],
+                                                 "requestBody":  {
+                                                                     "content":  {
+                                                                                     "application/json":  {
+                                                                                                              "schema":  {
+                                                                                                                             "$ref":  "#/components/schemas/EditProfileRequest"
+                                                                                                                         }
+                                                                                                          },
+                                                                                     "text/json":  {
+                                                                                                       "schema":  {
+                                                                                                                      "$ref":  "#/components/schemas/EditProfileRequest"
+                                                                                                                  }
+                                                                                                   },
+                                                                                     "application/*+json":  {
+                                                                                                                "schema":  {
+                                                                                                                               "$ref":  "#/components/schemas/EditProfileRequest"
+                                                                                                                           }
+                                                                                                            }
+                                                                                 }
+                                                                 },
+                                                 "responses":  {
+                                                                   "200":  {
+                                                                               "description":  "OK"
+                                                                           }
+                                                               }
+                                             }
+                                 },
+                  "/api/users/change-password":  {
+                                                     "put":  {
+                                                                 "tags":  [
+                                                                              "Users"
+                                                                          ],
+                                                                 "requestBody":  {
+                                                                                     "content":  {
+                                                                                                     "application/json":  {
+                                                                                                                              "schema":  {
+                                                                                                                                             "$ref":  "#/components/schemas/ChangePasswordRequest"
+                                                                                                                                         }
+                                                                                                                          },
+                                                                                                     "text/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/ChangePasswordRequest"
+                                                                                                                                  }
+                                                                                                                   },
+                                                                                                     "application/*+json":  {
+                                                                                                                                "schema":  {
+                                                                                                                                               "$ref":  "#/components/schemas/ChangePasswordRequest"
+                                                                                                                                           }
+                                                                                                                            }
+                                                                                                 }
+                                                                                 },
+                                                                 "responses":  {
+                                                                                   "200":  {
+                                                                                               "description":  "OK"
+                                                                                           }
+                                                                               }
+                                                             }
+                                                 },
+                  "/api/users/delete-profile":  {
+                                                    "delete":  {
+                                                                   "tags":  [
+                                                                                "Users"
+                                                                            ],
+                                                                   "responses":  {
+                                                                                     "200":  {
+                                                                                                 "description":  "OK"
+                                                                                             }
+                                                                                 }
+                                                               }
+                                                }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "ChangePasswordRequest":  {
+                                                                     "type":  "object",
+                                                                     "properties":  {
+                                                                                        "currentPassword":  {
+                                                                                                                "type":  "string",
+                                                                                                                "nullable":  true
+                                                                                                            },
+                                                                                        "newPassword":  {
+                                                                                                            "type":  "string",
+                                                                                                            "nullable":  true
+                                                                                                        }
+                                                                                    },
+                                                                     "additionalProperties":  false
+                                                                 },
+                                       "CoachClass":  {
+                                                          "enum":  [
+                                                                       0,
+                                                                       1,
+                                                                       2
+                                                                   ],
+                                                          "type":  "integer",
+                                                          "format":  "int32"
+                                                      },
+                                       "CreateBookingRequest":  {
+                                                                    "type":  "object",
+                                                                    "properties":  {
+                                                                                       "scheduleId":  {
+                                                                                                          "type":  "integer",
+                                                                                                          "format":  "int32"
+                                                                                                      },
+                                                                                       "seatId":  {
+                                                                                                      "type":  "array",
+                                                                                                      "items":  {
+                                                                                                                    "type":  "integer",
+                                                                                                                    "format":  "int32"
+                                                                                                                },
+                                                                                                      "nullable":  true
+                                                                                                  },
+                                                                                       "travelDate":  {
+                                                                                                          "type":  "string",
+                                                                                                          "format":  "date-time"
+                                                                                                      }
+                                                                                   },
+                                                                    "additionalProperties":  false
+                                                                },
+                                       "EditProfileRequest":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "firstName":  {
+                                                                                                       "type":  "string",
+                                                                                                       "nullable":  true
+                                                                                                   },
+                                                                                     "lastName":  {
+                                                                                                      "type":  "string",
+                                                                                                      "nullable":  true
+                                                                                                  },
+                                                                                     "email":  {
+                                                                                                   "type":  "string",
+                                                                                                   "nullable":  true
+                                                                                               },
+                                                                                     "phoneNumber":  {
+                                                                                                         "type":  "string",
+                                                                                                         "nullable":  true
+                                                                                                     },
+                                                                                     "address":  {
+                                                                                                     "type":  "string",
+                                                                                                     "nullable":  true
+                                                                                                 },
+                                                                                     "pictureUrl":  {
+                                                                                                        "type":  "string",
+                                                                                                        "nullable":  true
+                                                                                                    },
+                                                                                     "dateOfBirth":  {
+                                                                                                         "type":  "string",
+                                                                                                         "format":  "date-time",
+                                                                                                         "nullable":  true
+                                                                                                     }
+                                                                                 },
+                                                                  "additionalProperties":  false
+                                                              },
+                                       "LoginRequest":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "email":  {
+                                                                                             "type":  "string",
+                                                                                             "nullable":  true
+                                                                                         },
+                                                                               "password":  {
+                                                                                                "type":  "string",
+                                                                                                "nullable":  true
+                                                                                            }
+                                                                           },
+                                                            "additionalProperties":  false
+                                                        },
+                                       "RegisterRequest":  {
+                                                               "type":  "object",
+                                                               "properties":  {
+                                                                                  "firstName":  {
+                                                                                                    "type":  "string",
+                                                                                                    "nullable":  true
+                                                                                                },
+                                                                                  "lastName":  {
+                                                                                                   "type":  "string",
+                                                                                                   "nullable":  true
+                                                                                               },
+                                                                                  "email":  {
+                                                                                                "type":  "string",
+                                                                                                "nullable":  true
+                                                                                            },
+                                                                                  "password":  {
+                                                                                                   "type":  "string",
+                                                                                                   "nullable":  true
+                                                                                               }
+                                                                              },
+                                                               "additionalProperties":  false
+                                                           },
+                                       "ResetPasswordRequest":  {
+                                                                    "type":  "object",
+                                                                    "properties":  {
+                                                                                       "token":  {
+                                                                                                     "type":  "string",
+                                                                                                     "nullable":  true
+                                                                                                 },
+                                                                                       "password":  {
+                                                                                                        "type":  "string",
+                                                                                                        "nullable":  true
+                                                                                                    }
+                                                                                   },
+                                                                    "additionalProperties":  false
+                                                                },
+                                       "SeatAvailabilityResponse":  {
+                                                                        "type":  "object",
+                                                                        "properties":  {
+                                                                                           "id":  {
+                                                                                                      "type":  "integer",
+                                                                                                      "format":  "int32"
+                                                                                                  },
+                                                                                           "number":  {
+                                                                                                          "type":  "string",
+                                                                                                          "nullable":  true
+                                                                                                      },
+                                                                                           "coachId":  {
+                                                                                                           "type":  "integer",
+                                                                                                           "format":  "int32"
+                                                                                                       },
+                                                                                           "isAvailable":  {
+                                                                                                               "type":  "boolean"
+                                                                                                           }
+                                                                                       },
+                                                                        "additionalProperties":  false
+                                                                    },
+                                       "SeatResponse":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int32"
+                                                                                      },
+                                                                               "number":  {
+                                                                                              "type":  "string",
+                                                                                              "nullable":  true
+                                                                                          },
+                                                                               "coachId":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32"
+                                                                                           }
+                                                                           },
+                                                            "additionalProperties":  false
+                                                        },
+                                       "StationResponse":  {
+                                                               "type":  "object",
+                                                               "properties":  {
+                                                                                  "id":  {
+                                                                                             "type":  "integer",
+                                                                                             "format":  "int32"
+                                                                                         },
+                                                                                  "name":  {
+                                                                                               "type":  "string",
+                                                                                               "nullable":  true
+                                                                                           }
+                                                                              },
+                                                               "additionalProperties":  false
+                                                           },
+                                       "UpdateBookingRequest":  {
+                                                                    "type":  "object",
+                                                                    "properties":  {
+                                                                                       "travelDate":  {
+                                                                                                          "type":  "string",
+                                                                                                          "format":  "date-time"
+                                                                                                      }
+                                                                                   },
+                                                                    "additionalProperties":  false
+                                                                },
+                                       "UserDetailsResponse":  {
+                                                                   "type":  "object",
+                                                                   "properties":  {
+                                                                                      "phoneNumber":  {
+                                                                                                          "type":  "string",
+                                                                                                          "nullable":  true
+                                                                                                      },
+                                                                                      "address":  {
+                                                                                                      "type":  "string",
+                                                                                                      "nullable":  true
+                                                                                                  },
+                                                                                      "dob":  {
+                                                                                                  "type":  "string",
+                                                                                                  "format":  "date-time",
+                                                                                                  "nullable":  true
+                                                                                              },
+                                                                                      "pictureUrl":  {
+                                                                                                         "type":  "string",
+                                                                                                         "nullable":  true
+                                                                                                     }
+                                                                                  },
+                                                                   "additionalProperties":  false
+                                                               },
+                                       "UserResponse":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int32"
+                                                                                      },
+                                                                               "email":  {
+                                                                                             "type":  "string",
+                                                                                             "nullable":  true
+                                                                                         },
+                                                                               "lastName":  {
+                                                                                                "type":  "string",
+                                                                                                "nullable":  true
+                                                                                            },
+                                                                               "firstName":  {
+                                                                                                 "type":  "string",
+                                                                                                 "nullable":  true
+                                                                                             },
+                                                                               "details":  {
+                                                                                               "$ref":  "#/components/schemas/UserDetailsResponse"
+                                                                                           }
+                                                                           },
+                                                            "additionalProperties":  false
+                                                        },
+                                       "VerifyEmailRequest":  {
+                                                                  "type":  "object",
+                                                                  "properties":  {
+                                                                                     "email":  {
+                                                                                                   "type":  "string",
+                                                                                                   "nullable":  true
+                                                                                               },
+                                                                                     "code":  {
+                                                                                                  "type":  "string",
+                                                                                                  "nullable":  true
+                                                                                              }
+                                                                                 },
+                                                                  "additionalProperties":  false
+                                                              }
+                                   },
+                       "securitySchemes":  {
+                                               "CodemeToken":  {
+                                                                   "type":  "apiKey",
+                                                                   "description":  "Codeme JWT token",
+                                                                   "name":  "X-API-KEY",
+                                                                   "in":  "header"
+                                                               },
+                                               "Bearer":  {
+                                                              "type":  "http",
+                                                              "description":  "Enter JWT token like: Bearer {your_token}",
+                                                              "scheme":  "Bearer",
+                                                              "bearerFormat":  "JWT"
+                                                          }
+                                           }
+                   },
+    "security":  [
+                     {
+                         "CodemeToken":  [
+
+                                         ]
+                     },
+                     {
+                         "Bearer":  [
+
+                                    ]
+                     }
+                 ]
+}
